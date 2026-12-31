@@ -1,0 +1,502 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year 2027!</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Georgia, serif;
+    color: white;
+    background: linear-gradient(135deg, #100c2c, #32104b, #160d35);
+    overflow-x: hidden;
+}
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        radial-gradient(white 1px, transparent 1px),
+        radial-gradient(#ffb6dc 1px, transparent 1px);
+    background-size: 55px 55px, 85px 85px;
+    animation: twinkle 4s infinite alternate;
+    opacity: .6;
+    z-index: 0;
+}
+
+@keyframes twinkle {
+    from { opacity: .25; }
+    to { opacity: .8; }
+}
+
+.container {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    padding: 45px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+h1 {
+    color: #ffd5eb;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    text-shadow: 0 0 20px #ff70bb;
+    margin-bottom: 15px;
+    position: relative;
+    z-index: 2;
+}
+
+.subtitle {
+    color: #e8c9ff;
+    margin-bottom: 25px;
+    font-size: 1.1rem;
+}
+
+/* ENVELOPE STAGE */
+
+.envelope-stage {
+    position: relative;
+    width: 280px;
+    height: 310px;
+    flex-shrink: 0;
+    perspective: 1000px;
+}
+
+.envelope {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 280px;
+    height: 180px;
+    background: #ff8fc8;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 15px 40px #0008;
+    isolation: isolate;
+}
+
+/* ENVELOPE FLAP */
+
+.envelope::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #f56eae;
+    clip-path: polygon(0 0, 50% 60%, 100% 0);
+    transform-origin: top;
+    transition: transform .8s ease;
+    z-index: 3;
+    backface-visibility: hidden;
+}
+
+.envelope.open::before {
+    transform: rotateX(180deg);
+}
+
+/* ENVELOPE HEART */
+
+.envelope::after {
+    content: "♥";
+    position: absolute;
+    top: 65px;
+    left: 125px;
+    font-size: 35px;
+    color: white;
+    z-index: 5;
+}
+
+.envelope.open::after {
+    display: none;
+}
+
+/* LETTER */
+
+.letter {
+    position: absolute;
+    width: 90%;
+    height: 150px;
+    left: 5%;
+    top: 10px;
+    background: linear-gradient(135deg, #ffb6d9, #ff8fc8);
+    color: #70264f;
+    padding: 20px;
+    border-radius: 5px;
+    transition: transform .8s cubic-bezier(.2,.8,.2,1);
+    z-index: 2;
+    font-size: 14px;
+    box-shadow: inset 0 0 15px #ffffff55;
+}
+
+.letter h3 {
+    margin-bottom: 5px;
+}
+
+.envelope.open .letter {
+    transform: translateY(-130px);
+    z-index: 4;
+}
+
+/* BUTTONS */
+
+.buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 35px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+button {
+    border: none;
+    padding: 13px 25px;
+    border-radius: 30px;
+    background: #ff79b8;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+    box-shadow: 0 5px 20px #ff70bb55;
+    transition: .3s;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    background: #ff9acb;
+}
+
+button:active {
+    transform: scale(.96);
+}
+
+/* MEMORY SECTION */
+
+.memory-layout {
+    display: none;
+    width: min(1100px, 100%);
+    grid-template-columns: 1fr 1.4fr 1fr;
+    gap: 22px;
+    align-items: center;
+    margin-top: 65px;
+    animation: appear 1s ease;
+}
+
+.memory-layout.show {
+    display: grid;
+}
+
+.photo-card,
+.message-card {
+    background: #ffffff12;
+    border: 1px solid #ffffff35;
+    border-radius: 18px;
+    padding: 15px;
+    box-shadow: 0 10px 35px #0004;
+    backdrop-filter: blur(8px);
+}
+
+.photo-card img {
+    width: 100%;
+    height: 330px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.photo-card p {
+    color: #ffd5eb;
+    margin-top: 12px;
+    font-size: 14px;
+}
+
+.message-card {
+    padding: 30px;
+    text-align: left;
+    line-height: 1.8;
+}
+
+.message-card h2 {
+    text-align: center;
+    color: #ffb6dc;
+    margin-bottom: 20px;
+    font-size: 1.8rem;
+}
+
+.message-card p {
+    margin-bottom: 15px;
+    color: #f8eaff;
+}
+
+.signature {
+    text-align: right;
+    color: #ffc4e2;
+    font-style: italic;
+    margin-top: 25px;
+}
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    color: #ff8fc8;
+    font-size: 20px;
+    animation: float 7s linear infinite;
+    pointer-events: none;
+    z-index: 0;
+}
+
+@keyframes float {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* TABLET */
+
+@media (max-width: 750px) {
+    .memory-layout {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .message-card {
+        grid-column: 1 / -1;
+        grid-row: 1;
+    }
+
+    .photo-card img {
+        height: 220px;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 420px) {
+    .container {
+        padding: 35px 12px;
+    }
+
+    .envelope-stage {
+        transform: scale(.9);
+        transform-origin: top center;
+        margin-bottom: -31px;
+    }
+
+    .memory-layout {
+        gap: 10px;
+    }
+
+    .photo-card {
+        padding: 8px;
+    }
+
+    .photo-card img {
+        height: 170px;
+    }
+
+    .message-card {
+        padding: 20px;
+    }
+
+    .buttons {
+        gap: 8px;
+    }
+
+    button {
+        padding: 12px 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<main class="container">
+
+    <h1>Happy New Year! ✨</h1>
+
+    <p class="subtitle">
+        A little surprise made just for you 💗
+    </p>
+
+    <!-- ENVELOPE STAGE -->
+    <div class="envelope-stage">
+
+        <div class="envelope" id="envelope">
+
+            <div class="letter">
+                <h3>To My Jhandy</h3>
+                <p>Open this little letter...</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- BUTTONS -->
+    <div class="buttons">
+
+        <button onclick="openLetter()">
+            Open Letter 💌
+        </button>
+
+        <button onclick="closeLetter()">
+            Close Letter
+        </button>
+
+    </div>
+
+    <!-- MEMORIES -->
+    <section class="memory-layout" id="memoryLayout">
+
+        <div class="photo-card">
+
+            <img src="uploads/jj.jpg" alt="First special memory">
+
+            <p>A memory to keep forever ♡</p>
+
+        </div>
+
+        <div class="message-card">
+
+            <h2>Dear Jhandy, 💗</h2>
+
+            <p>
+                Happy New Year po Jhandy! As we welcome 2027,
+                I just want to wish you a year filled
+                with happiness, peace, laughter, and
+                beautiful memories.
+            </p>
+
+            <p>
+                Thank you for being part of my life
+                i just make this for you.
+                May this letter make you happy
+                and my your dream came true.
+            </p>
+
+            <p>
+                Whatever this year brings, I hope you
+                always remember that you deserve good
+                things, genuine happiness, and wonderful
+                opportunities.
+            </p>
+
+            <p>
+                Here's to new beginnings, unforgettable
+                moments, and another year of beautiful
+                memories. May 2027 be kind to you!
+            </p>
+
+            <div class="signature">
+                With warm wishes,<br>
+                Happy New Year! 🎆
+            </div>
+
+        </div>
+
+        <div class="photo-card">
+
+            <img src="uploads/basta.jpg" alt="Another special memory">
+
+            <p>More beautiful moments ahead ♡</p>
+
+        </div>
+
+    </section>
+
+</main>
+
+<script>
+
+const envelope = document.getElementById("envelope");
+const memoryLayout = document.getElementById("memoryLayout");
+
+let opening = false;
+
+function openLetter() {
+
+    if (opening) return;
+
+    opening = true;
+
+    envelope.classList.add("open");
+
+    setTimeout(() => {
+
+        memoryLayout.classList.add("show");
+
+        memoryLayout.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+        opening = false;
+
+    }, 700);
+
+}
+
+function closeLetter() {
+
+    opening = false;
+
+    envelope.classList.remove("open");
+    memoryLayout.classList.remove("show");
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+function createHeart() {
+
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+    heart.innerHTML = "♥";
+
+    heart.style.left = Math.random() * 100 + "vw";
+
+    heart.style.animationDuration =
+        (5 + Math.random() * 5) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 10000);
+
+}
+
+setInterval(createHeart, 700);
+
+</script>
+
+</body>
+</html>
